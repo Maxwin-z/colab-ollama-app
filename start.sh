@@ -4,7 +4,7 @@ MODEL_NAME="qwen3:8b"
 OLLAMA_PORT=11434
 
 is_colab() {
-  [ -n "$COLAB_GPU" ] || [ -d "/content" ] && [ -f "/usr/local/lib/python3.10/dist-packages/google/colab/__init__.py" ] 2>/dev/null
+  [ -n "$COLAB_GPU" ] || [ -n "$COLAB_RELEASE_TAG" ] || ([ -d "/content" ] && python3 -c "import google.colab" 2>/dev/null)
 }
 
 is_macos() {
